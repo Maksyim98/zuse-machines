@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Машини Конрада Цузе</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; color: #1e2529; line-height: 1.5; }
+    header { background: #22343f; color: white; padding: 40px 20px; text-align: center; }
+    main { max-width: 900px; margin: 0 auto; padding: 20px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    .card { background: #e8eef1; border-radius: 8px; padding: 16px; }
+    .card h3 { margin-top: 0; color: #a4531b; }
+    input, button { font-size: 18px; padding: 8px; }
+    footer { text-align: center; padding: 20px; color: #596870; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Машини Конрада Цузе</h1>
+    <p>Як у Берліні з’явився один з перших комп’ютерів</p>
+  </header>
+
+  <main>
+    <h2>Чотири машини</h2>
+    <div class="cards">
+      <div class="card"><h3>Z1</h3><p>1936–1938. Механічна двійкова машина з програмою на стрічці.</p></div>
+      <div class="card"><h3>Z2</h3><p>1939–1940. Прототип, у якому обчислення виконували реле.</p></div>
+      <div class="card"><h3>Z3</h3><p>1941. Діюча програмована машина з пам’яттю на 64 числа.</p></div>
+      <div class="card"><h3>Z4</h3><p>1942–1945. Єдина з цих машин, що пережила війну.</p></div>
+    </div>
+
+    <h2>Спробуйте двійкову систему</h2>
+    <p>Машини Цузе самі переводили десяткові числа у двійкові. Введіть ціле число від 0 до 65535:</p>
+    <input id="number" type="number" min="0" max="65535" value="41">
+    <button onclick="convert()">Перевести</button>
+    <p>Результат: <b id="result">101001</b></p>
+  </main>
+
+  <footer>Матвієнко М. М., група 6-91п, ХАІ, 2026</footer>
+
+  <script>
+    function convert() {
+      const n = Number(document.getElementById("number").value);
+      const result = document.getElementById("result");
+      if (Number.isInteger(n) && n >= 0 && n <= 65535) {
+        result.textContent = n.toString(2);
+      } else {
+        result.textContent = "введіть ціле число від 0 до 65535";
+      }
+    }
+  </script>
+</body>
+</html>
